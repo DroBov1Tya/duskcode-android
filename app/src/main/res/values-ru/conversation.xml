@@ -1,0 +1,18 @@
+<resources>
+    <string name="navigator">Поиск в чате</string>
+    <string name="find_messages">Найти сообщение</string>
+    <string name="copy_message">Скопировать сообщение</string>
+    <string name="pin">Закрепить сообщение</string>
+    <string name="unpin">Открепить сообщение</string>
+    <string name="fork">Создать ветку отсюда</string>
+    <string name="fork_hint">Скопировать историю до этого сообщения включительно. Исходный чат и файлы останутся без изменений.</string>
+    <string name="create_branch">Создать ветку</string>
+    <string name="branch">Ветка · %1$s</string>
+    <string name="reuse">Добавить в черновик</string>
+    <string name="all_messages">Все</string>
+    <string name="prompts_only">Запросы</string>
+    <string name="pinned_count">Закреплено · %1$s</string>
+    <string name="no_messages">Сообщения не найдены</string>
+    <string name="you">Вы</string>
+    <string name="run_block">Выполнить код в терминале</string>
+</resources>

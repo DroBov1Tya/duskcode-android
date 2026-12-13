@@ -1,0 +1,13 @@
+<resources>
+    <string name="agent_channel">Агент Duskcode</string>
+    <string name="agent_working">Ожидание ответа модели</string>
+    <string name="agent_done">Ответ готов · Открыть чат</string>
+    <string name="agent_failed">Задача прервалась · Проверьте чат</string>
+    <string name="agent_battery">Фоновая работа</string>
+    <string name="agent_battery_hint">Если при блокировке работа прерывается, проверьте ограничения батареи для Duskcode и Termux. Долгие задачи увеличивают расход заряда.</string>
+    <string name="agent_step">В работе · Шаг %1$d</string>
+    <string name="agent_waiting">Шаг %1$d · Откройте чат для продолжения</string>
+    <string name="agent_unavailable">Android запретил фоновую работу. Оставьте Duskcode открытым до завершения задачи.</string>
+    <string name="agent_timeout">Android завершил фоновую сессию. Перед продолжением проверьте последнее действие.</string>
+    <string name="agent_hint">Агент продолжает работу при блокировке экрана. Разрешите уведомления, чтобы видеть прогресс и останавливать задачу. Для подтверждений нужно открыть чат.</string>
+</resources>

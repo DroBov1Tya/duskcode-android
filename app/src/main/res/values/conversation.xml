@@ -1,0 +1,18 @@
+<resources>
+    <string name="navigator">Find in chat</string>
+    <string name="find_messages">Search messages</string>
+    <string name="copy_message">Copy message</string>
+    <string name="pin">Pin message</string>
+    <string name="unpin">Unpin message</string>
+    <string name="fork">Fork from here</string>
+    <string name="fork_hint">Copy this chat up to and including this message. The original chat and files stay unchanged.</string>
+    <string name="create_branch">Create branch</string>
+    <string name="branch">Branch · %1$s</string>
+    <string name="reuse">Add to draft</string>
+    <string name="all_messages">All</string>
+    <string name="prompts_only">Prompts</string>
+    <string name="pinned_count">Pinned · %1$s</string>
+    <string name="no_messages">No matching messages</string>
+    <string name="you">You</string>
+    <string name="run_block">Run code in terminal</string>
+</resources>
