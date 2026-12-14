@@ -1,0 +1,13 @@
+<resources>
+    <string name="agent_channel">Duskcode agent</string>
+    <string name="agent_working">Waiting for the model</string>
+    <string name="agent_done">Response ready · Open the chat</string>
+    <string name="agent_failed">Task interrupted · Check the chat</string>
+    <string name="agent_battery">Background activity</string>
+    <string name="agent_battery_hint">If work stops when the screen locks, check battery restrictions for Duskcode and Termux. Long runs use more power.</string>
+    <string name="agent_step">Working · Step %1$d</string>
+    <string name="agent_waiting">Step %1$d · Open the chat to continue</string>
+    <string name="agent_unavailable">Android blocked background execution. Keep Duskcode open until the task finishes.</string>
+    <string name="agent_timeout">Android ended the background session. Check the last action before continuing.</string>
+    <string name="agent_hint">The agent keeps working with the screen locked. Allow notifications to see progress and stop the task. Confirmations still require opening the chat.</string>
+</resources>
