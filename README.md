@@ -152,4 +152,4 @@ adb shell am instrument -w -e termux true -e class dev.duskcode.app.DeviceTermin
 
 MockRunner открывает отдельную SQLite-базу в памяти процесса. UI-тесты используют настоящий JNI и плагин из APK. Rust-тест агентного цикла использует локальный HTTP-сервер на 127.0.0.1 со случайным портом. Запросы к внешней модели не выполняются.
 
-Палитра Dusk Dark, логотип и ресурсы основаны на [duskcode](https://github.com/DroBov1Tya/duskcode/tree/2d61449dd0cc8e77480e0106681b924c98b36068) (MIT). Для иконок см. [LICENSE-PHOSPHOR](LICENSE-PHOSPHOR).
+Палитра Dusk Dark, логотип и ресурсы основаны на [duskcode](https://github.com/Dusk-Theory/duskcode/tree/2d61449dd0cc8e77480e0106681b924c98b36068) (MIT). Для иконок см. [LICENSE-PHOSPHOR](LICENSE-PHOSPHOR).
