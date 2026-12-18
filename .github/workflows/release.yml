@@ -1,0 +1,72 @@
+name: Universal APK
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Check version and install build tools
+        run: |
+          version=$(awk -F'"' '/versionName =/ {print $2}' app/build.gradle.kts)
+          test "$GITHUB_REF_NAME" = "v$version"
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0" "ndk;28.2.13676358"
+          rustup target add aarch64-linux-android x86_64-linux-android
+      - name: Build universal APK
+        run: ./gradlew --no-daemon :app:assembleRelease -Pabis=arm64-v8a,x86_64
+      - uses: actions/upload-artifact@v4
+        with:
+          name: unsigned
+          path: app/build/outputs/apk/release/app-release-unsigned.apk
+          if-no-files-found: error
+          retention-days: 1
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: unsigned
+      - name: Sign and verify APK
+        env:
+          KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          umask 077
+          key="$RUNNER_TEMP/duskcode.p12"
+          trap 'rm -f "$key"' EXIT
+          printf '%s' "$KEYSTORE" | base64 --decode > "$key"
+          tools=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1)
+          apk="duskcode-android-$GITHUB_REF_NAME-universal.apk"
+          "$tools" sign --ks "$key" --ks-type PKCS12 --ks-key-alias duskcode \
+            --ks-pass env:PASSWORD --key-pass env:PASSWORD --out "$apk" app-release-unsigned.apk
+          "$tools" verify --verbose --print-certs "$apk"
+          for abi in arm64-v8a x86_64; do
+            for lib in libdusk_mobile libtext_stats; do
+              unzip -tq "$apk" "lib/$abi/$lib.so"
+            done
+          done
+          sha256sum "$apk" > "$apk.sha256"
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag \
+            --title "Dusk Code Android $GITHUB_REF_NAME" \
+            --notes "Universal APK for Android 8.0+ (arm64-v8a and x86_64)." \
+            *-universal.apk *-universal.apk.sha256
